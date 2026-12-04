@@ -1,0 +1,21 @@
+# Calibration of Komodo's preflight: each case is one change written three ways (clean, buggy, decoy)
+# under the same commit message. Run: komodo-review eval calibrate eval/calibration/cases.yaml
+# Every variant is a real model run. Method: docs/eval-calibration.md.
+depth: standard
+attempts: 1
+cases:
+  - id: pagination
+    assertion: lastPage counts a final partial page and never returns less than 1.
+    title: Add lastPage helper for the invoice list
+    bug: { name: floor drops the final partial page, path: src/pages.js, lines: [8, 12], match: "floor|ceil|partial|round(s|ed|ing)? down|last page|21" }
+    decoy: { path: src/pages.js, lines: [8, 12] }
+  - id: split-bill
+    assertion: splitCents returns shares that add up to the total and differ by at most one cent.
+    title: Add splitCents for shared bills
+    bug: { name: rounded shares don't add up to the total, path: src/money.js, lines: [7, 12], match: "sum|add up|total|lose|lost|remainder|round|cent" }
+    decoy: { path: src/money.js, lines: [7, 13] }
+  - id: hotel-nights
+    assertion: nightsBetween counts nights (check-out day not counted).
+    title: Add nightsBetween for bookings
+    bug: { name: plus one counts the check-out day, path: src/dates.js, lines: [10, 16], match: "off.by.one|\\+ ?1|extra night|one too many|inclusive|check.?out day|overcount" }
+    decoy: { path: src/dates.js, lines: [10, 16] }
