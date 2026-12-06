@@ -23,3 +23,5 @@ packages/*/.omc/
 *.tgz
 
 .npmrc
+# Brand card renders (rebuild with: sh brand/render.sh); only brand/banner.png is committed
+brand/out/

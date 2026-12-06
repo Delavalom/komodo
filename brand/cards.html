@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komodo cards</title>
+<!-- Komodo brand cards in the Labs style. Every number here is sourced in NUMBERS.md.
+     Open this file to see all cards; `sh render.sh` writes each one to a 2x PNG. -->
+<link rel="stylesheet" href="labs.css">
+<style>
+  body { background: #0e0d0e; padding: 40px; display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
+  body.solo { background: transparent; padding: 0; gap: 0; }
+  body.solo .card:not(.on) { display: none; }
+  .card { flex: none; }
+  .pill { height: 1.9em; padding: 0 .9em; }
+
+  /* ---- banner: README top + GitHub social preview (1280x640, 2:1) ---- */
+  #banner { width: 1280px; height: 640px; }
+  #banner .in { position: absolute; left: 88px; top: 92px; }
+  #banner h1 { font-size: 132px; }
+  #banner .lede { font-size: 34px; margin-top: 30px; }
+  #banner .pill { position: absolute; left: 88px; bottom: 92px; font-size: 22px; }
+  #banner .stat { position: absolute; right: 96px; bottom: 84px; width: 380px; }
+  #banner .stat .t-over { font-size: 16px; }
+  #banner .stat .rule { margin-bottom: 16px; }
+  #banner .stat .t-tall { font-size: 220px; margin-top: 6px; }
+  #banner .stat .sub { font-size: 22px; margin-top: 10px; }
+
+  /* ---- stat cards 900x260 ---- */
+  .stat-card { width: 900px; height: 260px; }
+  .stat-card .num { position: absolute; left: 56px; top: 46px; font-size: 172px; }
+  .stat-card .txt { position: absolute; top: 58px; right: 56px; }
+  .stat-card .t-over { font-size: 14px; }
+  .stat-card h2 { font-size: 34px; margin-top: 14px; }
+  .stat-card .sub { font-size: 19px; margin-top: 12px; max-width: 440px; }
+  .stat-card .pill { position: absolute; right: 48px; bottom: 30px; font-size: 14px; }
+  #price .txt { left: 250px; }
+  #approve .txt { left: 230px; }
+  #tests .txt { left: 470px; }
+  #tests .sub { max-width: 340px; }
+
+  /* ---- portrait 1080x1350 ---- */
+  #portrait { width: 1080px; height: 1350px; }
+  #portrait .hd { position: absolute; left: 88px; top: 150px; }
+  #portrait .hd .t-over { font-size: 22px; color: var(--paper); }
+  #portrait h1 { font-size: 92px; margin-top: 26px; }
+  #portrait .stats { position: absolute; left: 88px; right: 88px; top: 560px; display: flex; flex-direction: column; gap: 40px; }
+  #portrait .row .rule { margin-bottom: 18px; }
+  #portrait .row .t-over { font-size: 17px; }
+  #portrait .row .line { display: flex; align-items: center; gap: 24px; margin-top: 10px; }
+  #portrait .row .t-tall { font-size: 116px; flex: none; width: 300px; }
+  #portrait .row .sub { font-size: 27px; }
+  #portrait .ft { position: absolute; left: 88px; right: 88px; bottom: 84px; display: flex; align-items: center; justify-content: space-between; }
+  #portrait .pill { font-size: 24px; }
+  #portrait .ft .sub { font-size: 22px; }
+</style>
+</head>
+<body>
+
+<!-- BANNER -->
+<section class="card stage tint-salmon" id="banner">
+  <div class="in">
+    <h1 class="t-display">Komodo</h1>
+    <p class="lede t-body">An AI reads the code change first.<br><b>A person</b> makes the call.</p>
+  </div>
+  <span class="pill pill--primary">Free and open source</span>
+  <div class="stat">
+    <div class="rule"></div>
+    <div class="t-over">What it costs</div>
+    <div class="t-tall">$0</div>
+    <p class="sub t-body">per person. It runs on the <b>Claude</b> or <b>ChatGPT</b> plan you already pay for.</p>
+  </div>
+</section>
+
+<!-- STAT: price (ribbon) -->
+<section class="card stage tint-salmon stat-card" id="price">
+  <div class="num t-tall">$0</div>
+  <div class="txt">
+    <div class="t-over">What it costs</div>
+    <h2 class="t-head">per person.</h2>
+    <p class="sub t-body">It runs on the <b>Claude</b> or <b>ChatGPT</b> plan you already pay for.</p>
+  </div>
+  <span class="pill pill--primary">Komodo</span>
+</section>
+
+<!-- STAT: approvals (marble) -->
+<section class="card stage tint-salmon stat-card" id="approve">
+  <div class="num t-tall">0</div>
+  <div class="txt">
+    <div class="t-over">Changes the AI can approve</div>
+    <h2 class="t-head">It only leaves notes.</h2>
+    <p class="sub t-body">Saying yes to a change is a button <b>a person</b> presses.</p>
+  </div>
+  <span class="pill pill--primary">Komodo</span>
+</section>
+
+<!-- STAT: tests (drops) -->
+<section class="card stage tint-salmon stat-card" id="tests">
+  <div class="num t-tall">1,000+</div>
+  <div class="txt">
+    <div class="t-over">Tests on every change</div>
+    <h2 class="t-head">It checks itself.</h2>
+    <p class="sub t-body">Komodo's own code must pass <b>all of them</b> before a change goes in.</p>
+  </div>
+  <span class="pill pill--primary">Komodo</span>
+</section>
+
+<!-- PORTRAIT 1080x1350 -->
+<section class="card stage tint-salmon" id="portrait">
+  <div class="hd">
+    <div class="t-over">Komodo</div>
+    <h1 class="t-display">An AI reads<br>the code first.<br><span style="color:var(--paper)">You decide.</span></h1>
+  </div>
+  <div class="stats">
+    <div class="row"><div class="rule"></div><div class="t-over">What it costs</div>
+      <div class="line"><div class="t-tall">$0</div><p class="sub t-body">per person, on the <b>Claude</b> or <b>ChatGPT</b> plan you already pay for.</p></div></div>
+    <div class="row"><div class="rule"></div><div class="t-over">Changes the AI can approve</div>
+      <div class="line"><div class="t-tall">0</div><p class="sub t-body">It only leaves notes. <b>A person</b> says yes.</p></div></div>
+    <div class="row"><div class="rule"></div><div class="t-over">Tests on every change</div>
+      <div class="line"><div class="t-tall">1,000+</div><p class="sub t-body">Komodo checks <b>its own code</b> before a change goes in.</p></div></div>
+  </div>
+  <div class="ft">
+    <span class="pill pill--primary">Free and open source</span>
+    <span class="sub t-body">github.com/Delavalom/komodo</span>
+  </div>
+</section>
+
+<script src="lava.js"></script>
+<script>
+  const q = new URLSearchParams(location.search).get("card");
+  if (q) { document.body.classList.add("solo"); document.getElementById(q).classList.add("on"); }
+  const $ = id => document.getElementById(id);
+  // One lava pattern per card, only at the edges; `avoid` keeps it out from behind text.
+  document.fonts.ready.then(() => {
+    LAVA.mount($("banner"), "glow", { seed: 5, avoid: [".in", ".pill", ".stat"] });
+    LAVA.mount($("price"), "ribbon", { seed: 7, avoid: [".num", ".txt", ".pill"] });
+    LAVA.mount($("approve"), "marble", { seed: 3, focus: { x: 0.96, y: 0.5, r: 0.22 }, avoid: [".num", ".txt", ".pill"] });
+    LAVA.mount($("tests"), "drops", { seed: 5, avoid: [".num", ".txt", ".pill"] });
+    LAVA.mount($("portrait"), "ribbon", { seed: 11, avoid: [".hd", ".stats", ".ft"] });
+    document.body.dataset.ready = "1";
+  });
+</script>
+</body>
+</html>

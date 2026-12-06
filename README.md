@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/banner.png" alt="Komodo. An AI reads the code change first. A person makes the call. $0 per person, on the Claude or ChatGPT plan you already pay for." width="100%"></p>
+
 # Komodo
 
 **Evidence-first code review on your own AI subscription.** Komodo reads the
