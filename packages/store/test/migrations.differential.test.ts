@@ -347,5 +347,5 @@ describe("verification_entries seq backfill: migration 012-verification-entry-or
     expect(sqliteOrder).toEqual(["a", "b", "c"]);
     expect(pgOrder).toEqual(["c", "b", "a"]);
     expect(pgOrder).not.toEqual(sqliteOrder);
-  });
+  }, 30_000); // boots PGlite and runs every Postgres migration: past the 5 s default on a busy CI runner
 });
