@@ -3,6 +3,7 @@ import { Command } from "commander";
 import { diffCommand } from "./commands/diff.js";
 import { evalCommand } from "./commands/eval.js";
 import { evalAacrCommand, evalAacrCompareCommand, evalAacrScoreCommand } from "./commands/eval-aacr.js";
+import { evalCalibrateCommand } from "./commands/eval-calibrate.js";
 import { initCommand } from "./commands/init.js";
 import { prCommand } from "./commands/pr.js";
 import { promptCommand } from "./commands/prompt.js";
@@ -96,6 +97,16 @@ aacrCmd
   .argument("<run-dirs...>", "scored run directories")
   .description("Print reviewer, experiments, n, precision, recall, F1, tokens, seconds and cost per run")
   .action(evalAacrCompareCommand);
+
+evalCmd
+  .command("calibrate")
+  .argument("<file>", "calibration YAML, e.g. eval/calibration/cases.yaml")
+  .description("Count misses and false alarms: review clean, buggy and decoy versions of each change (never posts)")
+  .option("--provider <name>", "claude | codex (default: from komodo.yaml / auto-detect)")
+  .option("--model <model>", "model override passed to the provider")
+  .option("--only <ids>", "comma-separated case ids to run")
+  .option("--out <dir>", "where results.jsonl goes (default: .komodo/eval/calibration/<date>)")
+  .action(evalCalibrateCommand);
 
 program
   .command("dev")
